@@ -19,7 +19,14 @@ export const name = 'websearch-toggle'
 export const inject = ['webServer', 'agents', 'tools']
 
 /** Tools hidden while a Session is switched off. */
-const DEFAULT_DENY = ['web_search']
+// dsh-websearch-gate local patch: deny all web tools and inspect shell commands
+const DEFAULT_DENY = ['web_search', 'web_fetch', 'web_research']
+
+/** Shell tools whose command line is inspected while a Session is switched off. */
+const SHELL_TOOLS = ['bash', 'pwsh']
+
+/** Commands that visibly reach the network; this is a text guard, not a network wall. */
+const NETWORK_COMMAND = /\b(curl|wget|nc|netcat|ncat|ssh|scp|sftp|rsync|ping|dig|nslookup|traceroute|git\s+(clone|fetch|pull|push)|npm\s+(install|add|update)|pip\s+install)\b/i
 
 /** Exact route serving the per-Session state. */
 const STATE_PATH = '/websearch-toggle/state'
@@ -173,10 +180,17 @@ export function apply(ctx, config = {}) {
 
   for (const agent of ctx.agents.list?.() ?? []) sync(agent)
 
+  // dsh-websearch-gate local patch: shell network guard
   ctx.effect(() => ctx.tools.guard((exec) => {
-    if (typeof exec?.name !== 'string' || !denyTools.includes(exec.name)) return undefined
-    if (enabledForAgent(exec.agent)) return undefined
-    return `\`${exec.name}\` is disabled for this session`
+    if (typeof exec?.name !== 'string' || enabledForAgent(exec.agent)) return undefined
+    if (denyTools.includes(exec.name)) return `\`${exec.name}\` is disabled for this session`
+    if (SHELL_TOOLS.includes(exec.name)) {
+      const command = exec.arguments?.command
+      if (typeof command === 'string' && NETWORK_COMMAND.test(command)) {
+        return `\`${exec.name}\` network command is disabled for this session: ${command.slice(0, 160)}`
+      }
+    }
+    return undefined
   }), 'websearch-toggle: call guard')
 
   ctx.effect(() => ctx.webServer.register({

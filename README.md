@@ -8,11 +8,11 @@ without a restart.
 ## Install
 
 ```bash
-dsh plugin --profile desktop add dsh-websearch-gate
+dsh plugin --profile <profile> add ~/github/dsh-websearch-gate
 ```
 
-Manual install: `pnpm add dsh-websearch-gate --dir ~/.dsh/profiles/desktop`, then add the
-bundle to `~/.dsh/profiles/desktop/package.json`:
+Manual install: `pnpm add ~/github/dsh-websearch-gate --dir ~/.dsh/profiles/<profile>`, then
+add the bundle to `~/.dsh/profiles/<profile>/package.json`:
 
 ```json
 {
@@ -66,3 +66,28 @@ names when upgrading the host.
 ## License
 
 MIT
+
+## Local fork and patch
+
+This repo is the Kinsman4249 fork of `joyee1ee/dsh-websearch-gate`. `origin` is
+the fork and `upstream` is the base repo. The fork is pinned at upstream commit
+`ceb0392`, package version 0.1.0.
+
+Local changes on DSH 0.3.0-rc.4:
+
+- `client.js` registers the browser module under `dsh-websearch-gate` instead
+  of `dsh-websearch-toggle`; labels and hints cover search and fetch.
+- `index.js` denies `web_search`, `web_fetch`, and `web_research`; `bash` and
+  `pwsh` command lines are inspected for network commands such as `curl`.
+- The guard is a text guard, not a network wall. Scripts, interpreters,
+  compiled binaries, and already-running processes can bypass it.
+
+No old apply script is needed; the client/index changes live in this fork.
+
+Verified on the Linux rc.4 web profile after switching the Session off:
+
+- `web_search` -> `Error: web_search is disabled for this session`
+- `web_fetch` -> `Error: web_fetch is disabled for this session`
+- `web_research` -> `Error: web_research is disabled for this session`
+- `bash` `curl` -> `Error: bash network command is disabled for this session`
+- `bash` `echo hello` still runs.

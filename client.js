@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-websearch-toggle',
+  id: 'dsh-websearch-gate', // dsh-websearch-gate local patch: module id matches package name
   factory(require) {
     const React = require('react');
     const h = React.createElement;
@@ -11,16 +11,17 @@ window.__ModuleLoader__.load({
     const STATE_ROUTE = 'websearch-toggle/state';
 
     /** This plugin's copy, in the two built-in locales. */
+    // dsh-websearch-gate local patch: labels cover search and fetch
     const zh = {
-      label: '联网搜索',
-      onHint: '本会话的 Web 搜索已开启，点击关闭',
-      offHint: '本会话的 Web 搜索已关闭，模型看不到该工具，点击开启',
+      label: '联网工具',
+      onHint: '本会话的 Web 搜索与抓取已开启，点击关闭',
+      offHint: '本会话的 Web 搜索与抓取已关闭，调用会被拦下，点击开启',
       failed: '切换失败',
     };
     const en = {
-      label: 'Web search',
-      onHint: 'Web search is on for this session; click to turn it off',
-      offHint: 'Web search is off for this session; the model cannot see the tool. Click to turn it on',
+      label: 'Web tools',
+      onHint: 'Web search and fetch are on for this session; click to turn them off',
+      offHint: 'Web search and fetch are off for this session; calls are blocked. Click to turn them on',
       failed: 'Switch failed',
     };
 
