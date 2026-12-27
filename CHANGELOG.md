@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-27
+
+### Changed
+
+- Added a `## Pinning for cybersecurity` note to README.md explaining that upstream fork joyee1ee/dsh-websearch-gate commit ceb0392 (package 0.1.0) is pinned for cybersecurity reasons and the automated tooling chain checks downloaded upstream code.
+- Genericized README install, manual-install, and uninstall directions with direct GitHub and local-clone options using `<profile>`, `<path-to-repo>`, and `<profile-dir>` placeholders.
+
 ## [0.2.2] - 2026-12-27
 
 ### Changed
