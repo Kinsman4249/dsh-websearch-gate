@@ -12,6 +12,10 @@ Package name: `@Kinsman4249/dsh-websearch-gate` (upstream package `dsh-websearch
 - Local fork changes: client module id and labels cover search and fetch; index denies `web_search`, `web_fetch`, and `web_research` and inspects shell network commands. The guard is a text guard, not a network wall.
 - Release history and tags are in [CHANGELOG.md](CHANGELOG.md).
 
+## Pinning for cybersecurity
+
+This repo pins upstream fork [joyee1ee/dsh-websearch-gate](https://github.com/joyee1ee/dsh-websearch-gate) at commit `ceb0392` (package version `0.1.0`) for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed upstream version fixed. Local fork changes on top of the pinned upstream are listed under Changes in this fork.
+
 ## DSH compatibility
 
 Tested DeepSeek Harness versions and the release/branch to use for each:
