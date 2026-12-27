@@ -2,7 +2,7 @@
 
 Web Search Gate is a per-session switch for [DeepSeek Harness](https://deepseek.com) that hides the built-in `web_search` tool from the model. Turn it off in a session and the tool disappears from that session's tool schema, so the model can't see or call it. Turn it back on and the tool returns without a restart.
 
-Package name: `@Kinsman4249/dsh-websearch-gate` (upstream package `dsh-websearch-gate`).
+Package name: `@Kinsman4249/dsh-websearch-gate` (upstream package `dsh-websearch-gate`). Upstream source: [joyee1ee/dsh-websearch-gate](https://github.com/joyee1ee/dsh-websearch-gate).
 
 ## Changes in this fork
 
