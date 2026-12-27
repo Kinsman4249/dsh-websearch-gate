@@ -18,9 +18,9 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.2.0` (package `0.1.0`) | Live `/websearch-toggle/state` returns 200; web tools work |
-| `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.0` (package `0.1.0`) | Verified on Linux rc.4; rc.5 composition loaded the row |
-| `0.2.1-rc.5` | `main`, release `v0.2.0` (package `0.1.0`) | Compatibility baseline the plugin was built against |
+| `0.4.0-rc.1` | `main`, release `v0.2.1` (package `0.1.0`) | Live `/websearch-toggle/state` returns 200; web tools work |
+| `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.1` (package `0.1.0`) | Verified on Linux rc.4; rc.5 composition loaded the row |
+| `0.2.1-rc.5` | `main`, release `v0.2.1` (package `0.1.0`) | Compatibility baseline the plugin was built against |
 
 ## Install
 
