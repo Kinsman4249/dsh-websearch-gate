@@ -28,11 +28,19 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 ## Install
 
+### Direct from GitHub (no clone needed)
+
+- DSH UI: Plugins -> Add plugin -> Git repository, paste `https://github.com/Kinsman4249/dsh-websearch-gate.git`.
+- CLI: `dsh plugin --profile <profile> add git+https://github.com/Kinsman4249/dsh-websearch-gate.git`.
+
+### From a local clone
+
 ```bash
-dsh plugin --profile <profile> add ~/github/dsh-websearch-gate
+git clone https://github.com/Kinsman4249/dsh-websearch-gate.git <path-to-repo>
+dsh plugin --profile <profile> add <path-to-repo>
 ```
 
-Manual install: `pnpm add ~/github/dsh-websearch-gate --dir ~/.dsh/profiles/<profile>`, then add the bundle to `~/.dsh/profiles/<profile>/package.json`:
+Manual install: `pnpm add <path-to-repo> --dir <profile-dir>`, then add the bundle to `<profile-dir>/package.json` (the default profile directory is `~/.dsh/profiles/<profile>`):
 
 ```json
 {
@@ -72,8 +80,8 @@ Built against DeepSeek Harness `0.2.1-rc.5`. It relies on internals that may cha
 ## Uninstall
 
 1. Remove `@Kinsman4249/dsh-websearch-gate` from `dsh.profile.bundles` in the profile `package.json`.
-2. `pnpm remove @Kinsman4249/dsh-websearch-gate --dir ~/.dsh/profiles/desktop`
-3. Delete `~/.dsh/websearch-toggle.json`.
+2. `pnpm remove @Kinsman4249/dsh-websearch-gate --dir <profile-dir>` (default `~/.dsh/profiles/<profile>`).
+3. Delete `$DSH_HOME/websearch-toggle.json` (default `~/.dsh/websearch-toggle.json`).
 4. Restart DeepSeek Harness.
 
 ## License
