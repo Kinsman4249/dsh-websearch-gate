@@ -12,6 +12,16 @@ Package name: `@Kinsman4249/dsh-websearch-gate` (upstream package `dsh-websearch
 - Local fork changes: client module id and labels cover search and fetch; index denies `web_search`, `web_fetch`, and `web_research` and inspects shell network commands. The guard is a text guard, not a network wall.
 - Release history and tags are in [CHANGELOG.md](CHANGELOG.md).
 
+## DSH compatibility
+
+Tested DeepSeek Harness versions and the release/branch to use for each:
+
+| DSH version | Release/branch to use | Verification notes |
+|---|---|---|
+| `0.4.0-rc.1` | `main`, release `v0.2.0` (package `0.1.0`) | Live `/websearch-toggle/state` returns 200; web tools work |
+| `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.0` (package `0.1.0`) | Verified on Linux rc.4; rc.5 composition loaded the row |
+| `0.2.1-rc.5` | `main`, release `v0.2.0` (package `0.1.0`) | Compatibility baseline the plugin was built against |
+
 ## Install
 
 ```bash
