@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-27
+
+### Changed
+
+- Added upstream attribution link to README.md naming joyee1ee/dsh-websearch-gate.
+
 ## [0.2.1] - 2026-12-27
 
 ### Changed
