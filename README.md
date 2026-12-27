@@ -1,9 +1,8 @@
-# dsh-websearch-gate
+# Web Search Gate
 
-A per-session switch for [DeepSeek Harness](https://deepseek.com) that hides the built-in
-`web_search` tool from the model. Turn it off in a session and the tool disappears from that
-session's tool schema — the model cannot see or call it. Turn it back on and the tool returns
-without a restart.
+Web Search Gate is a per-session switch for [DeepSeek Harness](https://deepseek.com) that hides the built-in `web_search` tool from the model. Turn it off in a session and the tool disappears from that session's tool schema, so the model can't see or call it. Turn it back on and the tool returns without a restart.
+
+Package name: `@Kinsman4249/dsh-websearch-gate` (upstream package `dsh-websearch-gate`).
 
 ## Install
 
@@ -11,31 +10,26 @@ without a restart.
 dsh plugin --profile <profile> add ~/github/dsh-websearch-gate
 ```
 
-Manual install: `pnpm add ~/github/dsh-websearch-gate --dir ~/.dsh/profiles/<profile>`, then
-add the bundle to `~/.dsh/profiles/<profile>/package.json`:
+Manual install: `pnpm add ~/github/dsh-websearch-gate --dir ~/.dsh/profiles/<profile>`, then add the bundle to `~/.dsh/profiles/<profile>/package.json`:
 
 ```json
 {
   "dsh": {
     "profile": {
-      "bundles": ["...", "dsh-websearch-gate"]
+      "bundles": ["...", "@Kinsman4249/dsh-websearch-gate"]
     }
   }
 }
 ```
 
-Restart DeepSeek Harness once. The switch appears in the composer, right of the permission
-control.
+Restart DeepSeek Harness once. The switch appears in the composer, right of the permission control.
 
 ## Use
 
-- The trigger shows a globe and the label 联网搜索 (English: `Web search`).
+- The trigger shows a globe and the label `Web search`.
 - On (default): the session keeps the shipped tool set.
-- Off: every agent of that session gets `ctx.tools.restrict({ deny: ['web_search'] })`, so the
-  model no longer receives the tool's schema; a call guard blocks it even if the schema is
-  still in flight.
-- State is stored per session in `$DSH_HOME/websearch-toggle.json` (`~/.dsh/websearch-toggle.json`).
-  Delete the file to reset every session to on.
+- Off: every agent of that session gets `ctx.tools.restrict({ deny: ['web_search'] })`, so the model no longer receives the tool's schema; a call guard blocks it even if the schema is still in flight.
+- State is stored per session in `$DSH_HOME/websearch-toggle.json` (`~/.dsh/websearch-toggle.json`). Delete the file to reset every session to on.
 
 ## Configuration
 
@@ -51,15 +45,12 @@ The bundle row accepts an optional `denyTools` list (default `["web_search"]`):
 
 ## Compatibility
 
-Built against DeepSeek Harness `0.2.1-rc.5`. It relies on internals that may change between
-releases: the `conversation.input.left` composer slot, the `web_search` tool name,
-`ctx.tools.restrict` / `ctx.tools.guard`, and `ctx.webServer.register`. Check the slot and tool
-names when upgrading the host.
+Built against DeepSeek Harness `0.2.1-rc.5`. It relies on internals that may change between releases: the `conversation.input.left` composer slot, the `web_search` tool name, `ctx.tools.restrict` / `ctx.tools.guard`, and `ctx.webServer.register`. Check the slot and tool names when upgrading the host.
 
 ## Uninstall
 
-1. Remove `dsh-websearch-gate` from `dsh.profile.bundles` in the profile `package.json`.
-2. `pnpm remove dsh-websearch-gate --dir ~/.dsh/profiles/desktop`
+1. Remove `@Kinsman4249/dsh-websearch-gate` from `dsh.profile.bundles` in the profile `package.json`.
+2. `pnpm remove @Kinsman4249/dsh-websearch-gate --dir ~/.dsh/profiles/desktop`
 3. Delete `~/.dsh/websearch-toggle.json`.
 4. Restart DeepSeek Harness.
 
@@ -69,18 +60,13 @@ MIT
 
 ## Local fork and patch
 
-This repo is the Kinsman4249 fork of `joyee1ee/dsh-websearch-gate`. `origin` is
-the fork and `upstream` is the base repo. The fork is pinned at upstream commit
-`ceb0392`, package version 0.1.0.
+This repo is the Kinsman4249 fork of `joyee1ee/dsh-websearch-gate`. `origin` is the fork and `upstream` is the base repo. The fork is pinned at upstream commit `ceb0392`, package version 0.1.0.
 
 Local changes on DSH 0.3.0-rc.4:
 
-- `client.js` registers the browser module under `dsh-websearch-gate` instead
-  of `dsh-websearch-toggle`; labels and hints cover search and fetch.
-- `index.js` denies `web_search`, `web_fetch`, and `web_research`; `bash` and
-  `pwsh` command lines are inspected for network commands such as `curl`.
-- The guard is a text guard, not a network wall. Scripts, interpreters,
-  compiled binaries, and already-running processes can bypass it.
+- `client.js` registers the browser module under `@Kinsman4249/dsh-websearch-gate` instead of `dsh-websearch-toggle`; labels and hints cover search and fetch.
+- `index.js` denies `web_search`, `web_fetch`, and `web_research`; `bash` and `pwsh` command lines are inspected for network commands such as `curl`.
+- The guard is a text guard, not a network wall. Scripts, interpreters, compiled binaries, and already-running processes can bypass it.
 
 No old apply script is needed; the client/index changes live in this fork.
 

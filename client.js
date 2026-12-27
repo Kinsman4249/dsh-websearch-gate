@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-websearch-gate', // dsh-websearch-gate local patch: module id matches package name
+  id: '@Kinsman4249/dsh-websearch-gate', // local patch: module id matches package name
   factory(require) {
     const React = require('react');
     const h = React.createElement;

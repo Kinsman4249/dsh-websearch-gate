@@ -1,16 +1,16 @@
 {
-  "name": "dsh-websearch-gate",
+  "name": "@Kinsman4249/dsh-websearch-gate",
   "version": "0.1.0",
   "description": "Per-session switch that hides the web_search tool from the model in DeepSeek Harness.",
   "license": "MIT",
   "author": "joyee1ee",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joyee1ee/dsh-websearch-gate.git"
+    "url": "git+https://github.com/Kinsman4249/dsh-websearch-gate.git"
   },
-  "homepage": "https://github.com/joyee1ee/dsh-websearch-gate#readme",
+  "homepage": "https://github.com/Kinsman4249/dsh-websearch-gate#readme",
   "bugs": {
-    "url": "https://github.com/joyee1ee/dsh-websearch-gate/issues"
+    "url": "https://github.com/Kinsman4249/dsh-websearch-gate/issues"
   },
   "keywords": [
     "dsh",
@@ -25,14 +25,17 @@
     "index.js",
     "client.js",
     "cordis.patch.yml",
+    "icon.svg",
     "README.md",
     "LICENSE"
   ],
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
   },
+  "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
   },

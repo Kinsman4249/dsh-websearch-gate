@@ -3,4 +3,4 @@
 # `denyTools` defaults to [web_search]; add names (for example web_fetch) to hide more.
 - insert:
     - id: websearch-toggle
-      name: dsh-websearch-gate
+      name: '@Kinsman4249/dsh-websearch-gate'

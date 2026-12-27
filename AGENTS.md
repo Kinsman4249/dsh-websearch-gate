@@ -2,6 +2,7 @@
 
 dsh-websearch-gate is a fork of joyee1ee/dsh-websearch-gate. `origin` is the
 Kinsman4249 fork, `upstream` is joyee1ee/dsh-websearch-gate.
+The local package name is `@Kinsman4249/dsh-websearch-gate`.
 
 Pinned upstream: main, `ceb03924416d23f8bb226d0d363665ddc4dae58b`, package
 version 0.1.0. Local changes: client.js module id/labels and index.js deny list
