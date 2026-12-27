@@ -4,6 +4,14 @@ Web Search Gate is a per-session switch for [DeepSeek Harness](https://deepseek.
 
 Package name: `@Kinsman4249/dsh-websearch-gate` (upstream package `dsh-websearch-gate`).
 
+## Changes in this fork
+
+- Package renamed to `@Kinsman4249/dsh-websearch-gate`; bundle row, client module id, metadata, and README install/manual/uninstall commands updated.
+- README rewritten English-only in direct practical voice.
+- Added icon.svg and wired icon metadata and exports.
+- Local fork changes: client module id and labels cover search and fetch; index denies `web_search`, `web_fetch`, and `web_research` and inspects shell network commands. The guard is a text guard, not a network wall.
+- First release; release history and tags are in [CHANGELOG.md](CHANGELOG.md).
+
 ## Install
 
 ```bash
