@@ -22,9 +22,8 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.2.1` (package `0.1.0`) | Live `/websearch-toggle/state` returns 200; web tools work |
-| `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.1` (package `0.1.0`) | Verified on Linux rc.4; rc.5 composition loaded the row |
-| `0.2.1-rc.5` | `main`, release `v0.2.1` (package `0.1.0`) | Compatibility baseline the plugin was built against |
+| `0.4.0-rc.1` | `main`, release `v0.2.1` (package `0.1.0`) | macOS desktop: live `/websearch-toggle/state` returns 200; web tools work |
+| `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.1` (package `0.1.0`) | Linux web rc.4: `web_search`, `web_fetch`, and `web_research` disabled and bash `curl` blocked; rc.5: live toggle off rejected `web_search` and restored on |
 
 ## Install
 
@@ -75,7 +74,7 @@ The bundle row accepts an optional `denyTools` list (default `["web_search"]`):
 
 ## Compatibility
 
-Built against DeepSeek Harness `0.2.1-rc.5`. It relies on internals that may change between releases: the `conversation.input.left` composer slot, the `web_search` tool name, `ctx.tools.restrict` / `ctx.tools.guard`, and `ctx.webServer.register`. Check the slot and tool names when upgrading the host.
+Personally tested on DSH 0.4.0-rc.1 desktop and Linux web 0.3.0-rc.4/rc.5. It relies on internals that may change between releases: the `conversation.input.left` composer slot, the `web_search` tool name, `ctx.tools.restrict` / `ctx.tools.guard`, and `ctx.webServer.register`. Check the slot and tool names when upgrading the host.
 
 ## Uninstall
 
