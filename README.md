@@ -22,8 +22,8 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.1` | `main`, release `v0.2.4` (package `0.1.0`) | macOS desktop: live `/websearch-toggle/state` returns 200; web tools work |
-| `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.4` (package `0.1.0`) | Linux web rc.4: `web_search`, `web_fetch`, and `web_research` disabled and bash `curl` blocked; rc.5: live toggle off rejected `web_search` and restored on |
+| `0.4.0-rc.1` | `main`, release `v0.2.5` (package `0.1.0`) | macOS desktop: live `/websearch-toggle/state` returns 200; web tools work |
+| `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.5` (package `0.1.0`) | Linux web rc.4: `web_search`, `web_fetch`, and `web_research` disabled and bash `curl` blocked; rc.5: live toggle off rejected `web_search` and restored on |
 
 ## Install
 
