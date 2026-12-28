@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Per-session switch that hides the web_search tool from the model in DeepSeek Harness.",
   "license": "MIT",
-  "author": "joyee1ee",
+  "author": "Kinsman4249",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Kinsman4249/dsh-websearch-gate.git"
