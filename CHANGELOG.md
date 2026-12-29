@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
+### Added
+
+- locale display metadata (`locale/en.json`, `locale/zh.json`) and package exports/files for `locale/*.json`.
+
 ## [0.2.6] - 2026-12-28
 
 ## [0.2.5] - 2026-12-27
