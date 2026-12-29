@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Web Search Gate",
+    "description": "Per-session switch that hides the web_search tool from the model in DeepSeek Harness."
+  }
+}

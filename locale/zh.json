@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Web Search Gate",
+    "description": "按会话隐藏 DeepSeek Harness 中模型可用的 web_search 工具开关。"
+  }
+}

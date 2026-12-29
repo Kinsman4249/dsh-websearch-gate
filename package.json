@@ -23,6 +23,7 @@
   "type": "module",
   "files": [
     "index.js",
+    "locale/*.json",
     "client.js",
     "cordis.patch.yml",
     "icon.svg",
@@ -33,6 +34,7 @@
     ".": "./index.js",
     "./client": "./client.js",
     "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "icon": "./icon.svg",
