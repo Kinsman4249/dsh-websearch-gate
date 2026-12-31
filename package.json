@@ -1,6 +1,6 @@
 {
   "name": "@Kinsman4249/dsh-websearch-gate",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Per-session switch that hides the web_search tool from the model in DeepSeek Harness.",
   "license": "MIT",
   "author": "Kinsman4249",
