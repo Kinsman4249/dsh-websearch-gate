@@ -14,7 +14,7 @@ Package name: `@Kinsman4249/dsh-websearch-gate` (upstream package `dsh-websearch
 
 ## Pinning for cybersecurity
 
-This repo pins upstream fork [joyee1ee/dsh-websearch-gate](https://github.com/joyee1ee/dsh-websearch-gate) at commit `ceb0392` (package version `0.1.0`) for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed upstream version fixed. Local fork changes on top of the pinned upstream are listed under Changes in this fork.
+This repo keeps the upstream fork [joyee1ee/dsh-websearch-gate](https://github.com/joyee1ee/dsh-websearch-gate) pinned at commit `ceb0392` (upstream package version `0.1.0`) for cybersecurity reasons. The automated tooling chain checks downloaded upstream code to prevent upstream attacks, and the local repo keeps the reviewed upstream version fixed. Local fork changes on top of the pinned upstream are listed under Changes in this fork.
 
 ## DSH compatibility
 
@@ -22,7 +22,7 @@ Tested DeepSeek Harness versions and the release/branch to use for each:
 
 | DSH version | Release/branch to use | Verification notes |
 |---|---|---|
-| `0.4.0-rc.2` | `main` (package `0.1.0`) | macOS desktop 2026-12-29: syntax checks pass; live `/websearch-toggle/state?session=verify-rc2` HTTP 200 `{enabled:true}`; row active |
+| `0.4.0-rc.2` | `main`, release `v0.3.1` (package `0.3.1`) | macOS desktop 2026-12-29: syntax checks pass; live `/websearch-toggle/state?session=verify-rc2` HTTP 200 `{enabled:true}`; row active |
 | `0.4.0-rc.1` | `main`, release `v0.2.5` (package `0.1.0`) | macOS desktop: live `/websearch-toggle/state` returns 200; web tools work |
 | `0.3.0-rc.4` / `rc.5` | `main`, release `v0.2.5` (package `0.1.0`) | Linux web rc.4: `web_search`, `web_fetch`, and `web_research` disabled and bash `curl` blocked; rc.5: live toggle off rejected `web_search` and restored on |
 
@@ -90,7 +90,7 @@ MIT
 
 ## Local fork and patch
 
-This repo is the Kinsman4249 fork of `joyee1ee/dsh-websearch-gate`. `origin` is the fork and `upstream` is the base repo. The fork is pinned at upstream commit `ceb0392`, package version 0.1.0.
+This repo is the Kinsman4249 fork of `joyee1ee/dsh-websearch-gate`. `origin` is the fork and `upstream` is the base repo. The fork is pinned at upstream commit `ceb0392`, upstream package version 0.1.0.
 
 Local changes on DSH 0.3.0-rc.4:
 

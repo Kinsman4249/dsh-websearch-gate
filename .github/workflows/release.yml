@@ -198,6 +198,114 @@ jobs:
           fi
           echo "Version constant -> $version"
 
+      # -----------------------------------------------------------------------
+      # npm/DSH plugin package versions. OPTIONAL and off by default. For an npm
+      # package or a DeepSeek Harness plugin bundle, set
+      # NPM_PLUGIN_VERSION_FILES to the JSON manifest path(s) whose top-level
+      # "version" must match the tag. Use a comma-separated list for a plugin
+      # with a companion manifest.
+      #
+      # Examples:
+      #   NPM_PLUGIN_VERSION_FILES: package.json
+      #   NPM_PLUGIN_VERSION_FILES: plugin/package.json
+      #   NPM_PLUGIN_VERSION_FILES: package.json,dsh.plugin.json
+      #
+      # When this is set and changes a file, the stamped commit is also pushed
+      # to the default branch so linked checkouts can pull the new version. It
+      # stays tag-only when empty or when only BSL metadata changes.
+      # -----------------------------------------------------------------------
+      - name: Sync npm plugin versions
+        id: npm_versions
+        env:
+          NPM_PLUGIN_VERSION_FILES: package.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="${{ steps.resolve.outputs.tag }}"
+          version="${tag#v}"
+          files_csv="${NPM_PLUGIN_VERSION_FILES//[[:space:]]/}"
+
+          if [[ -z "$files_csv" ]]; then
+            echo "No NPM_PLUGIN_VERSION_FILES configured - skipping."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          output=$(python3 -c '
+          import json, os, re, sys
+
+          version, files_csv = sys.argv[1:3]
+          SEMVER = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
+          if not re.fullmatch(SEMVER, version):
+              print("::error::invalid tag version: " + version)
+              sys.exit(1)
+          files = [item for item in files_csv.split(",") if item]
+          if not files:
+              print("::error::NPM_PLUGIN_VERSION_FILES has no paths")
+              sys.exit(1)
+          changed = False
+          for path in files:
+              if not os.path.isfile(path):
+                  print("::error::NPM_PLUGIN_VERSION_FILES path does not exist: " + path)
+                  sys.exit(1)
+              try:
+                  with open(path, encoding="utf-8") as fh:
+                      raw = fh.read()
+              except OSError as exc:
+                  print("::error::cannot read " + path + ": " + str(exc))
+                  sys.exit(1)
+              try:
+                  data = json.loads(raw)
+              except Exception as exc:
+                  print("::error::invalid JSON in " + path + ": " + str(exc))
+                  sys.exit(1)
+              old = data.get("version") if isinstance(data, dict) else None
+              if not isinstance(old, str) or not re.fullmatch(SEMVER, old):
+                  print("::error::missing or invalid top-level version in " + path)
+                  sys.exit(1)
+              if old == version:
+                  print("Package version " + path + ": already " + version)
+                  continue
+              first = re.search(r"(?m)^([ \t]+)\"(?:name|version)\"\s*:", raw)
+              if not first:
+                  print("::error::cannot determine top-level indentation in " + path)
+                  sys.exit(1)
+              indent = first.group(1)
+              pattern = re.compile(
+                  r"(?m)^" + re.escape(indent) + r"(\"version\"\s*:\s*)\"(?:\\.|[^\"\\])*\""
+              )
+              updated, count = pattern.subn(
+                  lambda match: match.group(1) + json.dumps(version),
+                  raw,
+                  count=1
+              )
+              if count != 1:
+                  print("::error::cannot locate top-level version literal in " + path)
+                  sys.exit(1)
+              try:
+                  updated_data = json.loads(updated)
+              except Exception as exc:
+                  print("::error::updated JSON is invalid in " + path + ": " + str(exc))
+                  sys.exit(1)
+              expected = dict(data)
+              expected["version"] = version
+              if updated_data != expected:
+                  print("::error::version update changed more than version in " + path)
+                  sys.exit(1)
+              with open(path, "w", encoding="utf-8") as fh:
+                  fh.write(updated)
+              print("Package version " + path + ": " + old + " -> " + version)
+              changed = True
+          print("NPM_VERSION_CHANGED=" + ("1" if changed else "0"))
+          ' "$version" "$files_csv")
+
+          printf '%s\n' "$output"
+          if printf '%s\n' "$output" | grep -Fxq "NPM_VERSION_CHANGED=1"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Commit and move tag
         shell: bash
         run: |
