@@ -272,7 +272,7 @@ jobs:
                   sys.exit(1)
               indent = first.group(1)
               pattern = re.compile(
-                  r"(?m)^" + re.escape(indent) + r"(\"version\"\s*:\s*)\"(?:\\.|[^\"\\])*\""
+                  r"(?m)^(" + re.escape(indent) + r"\"version\"\s*:\s*)\"(?:\\.|[^\"\\])*\""
               )
               updated, count = pattern.subn(
                   lambda match: match.group(1) + json.dumps(version),
